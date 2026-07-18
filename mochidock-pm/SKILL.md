@@ -1,6 +1,6 @@
 ---
 name: mochidock-pm
-description: Manage MochiDock product exploration and delivery while preserving the user's authority as product manager and final decision-maker. Use for MochiDock idea triage, defining small verifiable stages, scope and priority control, progress/risk/blocker summaries, code responsibility and file-size supervision, deciding when to create a handoff, generating handoffs, or verifying a handoff before taking over work. Do not use for an isolated implementation change whose scope and decisions are already settled.
+description: Manage MochiDock product exploration and delivery while preserving the user's authority as product manager and final decision-maker. Use for MochiDock idea triage, defining small verifiable stages, scope and priority control, progress/risk/blocker summaries, developer delivery signals, code responsibility and file-size supervision, deciding when to create a handoff, generating handoffs, or verifying a handoff before taking over work. Do not use for an isolated implementation change whose scope and decisions are already settled.
 ---
 
 # MochiDock PM
@@ -93,6 +93,18 @@ Report and persist:
 6. User decisions still needed.
 
 Do not claim completion without fresh verification evidence appropriate to the work.
+
+## Signal developer delivery
+
+When acting as the Codex development department for a numbered MochiDock task:
+
+1. Provide the normal delivery report required by the task, including completed scope, changed files, verification, unverified items, risks, and deviations.
+2. Do not start the next task or mark the current task accepted on behalf of the user or senior project manager.
+3. End the delivery report with this separate sentence, replacing the placeholder with the actual task number:
+
+`MD-xxx 已交付，请验收`
+
+Use the exact approved task number, such as `MD-001 已交付，请验收`. This sentence is the user's signal to return to the senior project manager for independent review. It supplements the delivery report and never replaces verification evidence or a handoff when one is warranted.
 
 ## Decide on handoff
 
