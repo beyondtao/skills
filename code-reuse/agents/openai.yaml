@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码复用与封装"
+  short_description: "对照实际调用方识别重复逻辑，设计共享边界并验证重构前后的行为"
+  default_prompt: "使用 $code-reuse 检查这项改动可以复用哪些代码，说明哪些差异应留在调用方，以及如何验证。"

@@ -1,9 +1,13 @@
 # Installed Codex Skills
 
-Installed on 2026-07-18. Third-party sources remain under `vendor/`; user-level discovery uses symbolic links in `~/.agents/skills`.
+Third-party sources remain under `vendor/`. Local checks verify files and links. Discovery in a new session is a separate check.
 
 | Skill | Source repository | Source path | Commit SHA | Local source | Global link | Update method | Verified | Main capability | Known limitations |
 |---|---|---|---|---|---|---|---|---|---|
+| `ai-project-workflow` | Personal | `ai-project-workflow` | Local | [ai-project-workflow](ai-project-workflow/SKILL.md) | `~/.codex/skills/ai-project-workflow` | Maintain in this repository | Local link | Staged delivery, evidence, review and Git handoff | Check discovery separately. |
+| `performance-boundaries` | Personal | `performance-boundaries` | Local | [performance-boundaries](performance-boundaries/SKILL.md) | `~/.agents/skills/performance-boundaries` | Maintain in this repository | Local link | Workload estimates, resource limits and recovery | Check discovery separately. |
+| `german` | Personal | `german` | Local | [german](german/SKILL.md) | `~/.agents/skills/german` | Maintain in this repository | Local link | German language learning | Check discovery separately. |
+| `code-reuse` | Personal | `code-reuse` | Local | [code-reuse](code-reuse/SKILL.md) | `~/.agents/skills/code-reuse` | Maintain in this repository | Link and format checked 2026-12-20 | Code reuse review and scoped refactoring | Discovery in a new session has not been tested. |
 | `mochidock-pm` | Personal | `mochidock-pm` | Local | `mochidock-pm` | `~/.agents/skills/mochidock-pm` | Maintain in this repository | Yes | MochiDock stage, scope, risk, handoff, and takeover management | Project-specific; does not replace implementation Skills or user product decisions. |
 | `using-superpowers` | `https://github.com/obra/superpowers.git` | `skills/using-superpowers` | `d884ae04edebef577e82ff7c4e143debd0bbec99` | `vendor/superpowers/skills/using-superpowers` | `~/.agents/skills/using-superpowers` | Clean-tree `git pull --ff-only` via `scripts/update-skills.sh` | Yes | Superpowers workflow bootstrap | Skill-only install; Codex marketplace plugin metadata/hooks are not installed. |
 | `systematic-debugging` | `https://github.com/obra/superpowers.git` | `skills/systematic-debugging` | `d884ae04edebef577e82ff7c4e143debd0bbec99` | `vendor/superpowers/skills/systematic-debugging` | `~/.agents/skills/systematic-debugging` | Same as above | Yes | Root-cause-first debugging | Includes optional helper material; nothing runs automatically. |
@@ -23,10 +27,15 @@ Installed on 2026-07-18. Third-party sources remain under `vendor/`; user-level 
 
 ## Updating
 
-Run:
+The workflow keeps its existing `~/.codex/skills/ai-project-workflow` entry. Avoid registering it a second time.
+
+From the repository root, choose one command.
 
 ```bash
-/Users/tao/Projects/Working/skills/scripts/update-skills.sh
+# Offline verification only
+bash scripts/update-skills.sh --check
+# Update third-party sources and verify
+bash scripts/update-skills.sh
 ```
 
 The updater skips dirty repositories, performs only fast-forward pulls, and validates every registered link and `SKILL.md` afterward.

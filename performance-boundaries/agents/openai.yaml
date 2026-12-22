@@ -1,0 +1,4 @@
+interface:
+  display_name: "性能与资源边界审查"
+  short_description: "审查批量任务的实际工作量、资源峰值、超限处理和恢复路径"
+  default_prompt: "使用 $performance-boundaries 检查这个批量任务的资源开销、限制和验证方法。"
