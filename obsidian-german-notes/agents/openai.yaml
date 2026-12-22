@@ -1,0 +1,4 @@
+interface:
+  display_name: "Obsidian German Notes"
+  short_description: "Build review-ready German and driving notes"
+  default_prompt: "Use $obsidian-german-notes to turn this German driving-theory material into a structured Obsidian study note."
